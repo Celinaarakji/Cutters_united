@@ -126,7 +126,7 @@ export function CompactPrototype() {
             <div className="compact-tool" style={{ '--lid-angle': `${locked ? lockAngle : turn ?? 0}deg` } as CSSProperties}>
               <div className="compact-housing" ref={opening} data-droppable={!locked && weights < capacity && drag !== null}>
                 <div className="compact-well">
-                  <div className="compact-post" />
+                  <div className="compact-post" style={{ bottom: `${weights ? 32 + (weights - 1) * 12 : 14}%` }} />
                   {Array.from({ length: weights }, (_, index) => (
                     <div className="compact-disc loaded-disc" key={index} style={{ bottom: `${8 + index * 12}%` }}
                       {...(!locked && index === weights - 1 ? weightDrag('remove') : {})} />

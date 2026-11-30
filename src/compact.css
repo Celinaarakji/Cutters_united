@@ -24,10 +24,11 @@
 .compact-housing { position: absolute; inset: 39% 0 0; border-radius: 50% 50% 48% 48% / 27% 27% 23% 23%; background: repeating-linear-gradient(0deg, #43314c28 0 1px, transparent 1px 3px), linear-gradient(100deg, #604573, #a67cba 27%, #8c62a0 71%, #5e4471); box-shadow: inset 0 -10px #60427470, 0 5px 0 #6b4e7e, 0 10px 15px #55314e52; }
 .compact-housing[data-droppable=true] { outline: 3px dashed #fff0c5; outline-offset: 4px; }
 .compact-well { position: absolute; inset: 0 2.5% auto; height: 50%; border: 5px solid #ab86bf; border-radius: 50%; background: radial-gradient(ellipse at 48% 81%, #6b4d7d 12%, #4c355b 78%); box-shadow: inset 0 3px 4px #392445; }
-.compact-post { position: absolute; width: 12%; height: 78%; bottom: 14%; left: 44%; z-index: 2; border-radius: 40% 40% 26% 26%; background: linear-gradient(100deg, #b38cc5, #73548a); pointer-events: none; }
+.compact-post { position: absolute; width: 12%; top: 13%; left: 44%; z-index: 2; border-radius: 45% / 13%; background: linear-gradient(100deg, #b38cc5, #73548a); pointer-events: none; }
+.compact-post::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 2; border-radius: 50%; background: #b790c9; }
 .compact-disc { display: grid; place-items: center; width: 63px; aspect-ratio: 2.1; border-radius: 50%; background: radial-gradient(ellipse at 45% 30%, #6c6365, #3f363b 75%); box-shadow: 0 4px 0 #32272e, 0 7px 5px #54393635; }
 .compact-disc::before { content: ''; width: 24%; height: 44%; border-radius: 50%; background: #332831; box-shadow: inset 1px 2px 1px #251c22, 0 1px #897b81; }
-.loaded-disc { position: absolute; left: 50%; width: 68%; aspect-ratio: 3.6; transform: translateX(-50%); touch-action: none; }
+.loaded-disc { position: absolute; left: 50%; width: 68%; height: 48%; transform: translateX(-50%); touch-action: none; }
 .loaded-disc:last-child, .compact-disc[data-draggable=true] { cursor: grab; }
 .compact-workbench[data-locked=true] .loaded-disc { cursor: default; }
 .compact-tray { position: absolute; z-index: 4; left: 4%; bottom: 9%; display: grid; justify-items: center; gap: .62rem; width: max-content; padding: .65rem .55rem .45rem; border: 1px solid #fff1df8c; border-radius: .75rem; background: #f5decabf; font-size: .72rem; font-weight: 750; }
@@ -35,11 +36,12 @@
 .drag-disc { position: fixed; z-index: 10; transform: translate(-50%, -50%); pointer-events: none; }
 
 .compact-lid { position: absolute; top: 0; left: 50%; width: 100%; height: 46%; transform: translate(-50%, -17%); transition: transform .23s; pointer-events: none; }
-.compact-workbench[data-locked=true] .compact-lid { transform: translate(-50%, 24%); }
-.lid-base { position: absolute; inset: 45% 1% 0; border-radius: 50% 50% 45% 45% / 46% 46% 35% 35%; background: radial-gradient(ellipse at 38% 22%, #fff2d6, #e5c495 78%); box-shadow: inset 0 -6px 0 #b8906133, 0 4px 7px #693d4036; }
-.lid-grip { position: absolute; inset: 0 15% 38%; cursor: grab; touch-action: none; pointer-events: auto; }
-.lid-grip::before { content: ''; position: absolute; top: 27%; left: 38%; width: 24%; height: 67%; border-radius: 0 0 30% 30%; background: linear-gradient(100deg, #e5c799, #be9360); }
-.lid-handle { position: absolute; top: 19%; left: 0; width: 100%; height: 43%; border-radius: 999px; background: linear-gradient(170deg, #fff4d9, #e2bf8a); box-shadow: inset 0 -5px #b98e5933, 0 4px 4px #74483238; transform: rotate(var(--lid-angle)); transition: transform .23s; }
+.compact-workbench[data-locked=true] .compact-lid { transform: translate(-50%, 53%); }
+.compact-workbench[data-locked=true] .compact-well { visibility: hidden; transition: visibility 0s .23s; }
+.lid-base { position: absolute; inset: 30% -1% 0; border-radius: 50% 50% 45% 45% / 46% 46% 35% 35%; background: radial-gradient(ellipse at 38% 22%, #fff2d6, #e5c495 78%); box-shadow: inset 0 -6px 0 #b8906133, 0 4px 7px #693d4036; }
+.lid-grip { position: absolute; inset: -7% 15% 38%; cursor: grab; touch-action: none; pointer-events: auto; }
+.lid-grip::before { content: ''; position: absolute; top: 49%; left: 38%; width: 24%; height: 48%; border-radius: 30%; background: linear-gradient(100deg, #e5c799, #be9360); }
+.lid-handle { position: absolute; top: 5%; left: 0; width: 100%; height: 90%; border-radius: 999px; background: linear-gradient(170deg, #fff4d9, #e2bf8a); box-shadow: inset 0 -7px #b98e5933, 0 6px 6px #74483238; transform: rotateX(64deg) rotateZ(var(--lid-angle)); transition: transform .23s; }
 .lid-grip[data-turning=true] .lid-handle { transition: none; }
 .compact-workbench[data-locked=true] .lid-grip { cursor: default; pointer-events: none; }
 
