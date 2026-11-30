@@ -9,24 +9,44 @@ import './styles.css'
 const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`
 
 function PressPanel({ assisted }: { assisted: boolean }) {
-  const [phase, setPhase] = useState<'ready' | 'holding' | 'playing' | 'cutting' | 'done'>('ready')
-  const holdTime = assisted ? 850 : 2200
+  const [phase, setPhase] = useState<'ready' | 'holding' | 'playing' | 'cutting' | 'revealing' | 'done'>('ready')
+  const [elapsed, setElapsed] = useState(0)
+  const holdTime = assisted ? 900 : 2200
   const title = assisted ? 'With Cutters United' : 'Standard cutter'
   const id = assisted ? 'assisted-press' : 'standard-press'
-  const busy = phase === 'playing' || phase === 'cutting'
+  const busy = phase === 'playing' || phase === 'cutting' || phase === 'revealing'
+  const canStart = phase === 'ready' || phase === 'done'
+  const displayTime = phase === 'ready' ? 0 : elapsed
+  const finished = phase === 'revealing' || phase === 'done'
 
   useEffect(() => {
-    if (phase === 'ready' || phase === 'done') return
-
-    const cutting = phase === 'cutting'
-    const timer = window.setTimeout(() => {
-      setPhase(current => current === phase ? (cutting ? 'done' : 'cutting') : current)
-    }, cutting ? 450 : holdTime)
-    return () => window.clearTimeout(timer)
+    if (phase === 'holding' || phase === 'playing') {
+      const start = performance.now()
+      let frame: number
+      function tick(now: number) {
+        const time = Math.min(holdTime, Math.max(0, now - start))
+        setElapsed(time)
+        if (time < holdTime) {
+          frame = requestAnimationFrame(tick)
+        } else {
+          setPhase(current => current === phase ? 'cutting' : current)
+        }
+      }
+      frame = requestAnimationFrame(tick)
+      return () => cancelAnimationFrame(frame)
+    }
+    if (phase === 'cutting' || phase === 'revealing') {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const next = phase === 'cutting' ? 'revealing' : 'done'
+      const timer = window.setTimeout(() => setPhase(next), reducedMotion ? 0 : 380)
+      return () => window.clearTimeout(timer)
+    }
   }, [phase, holdTime])
 
-  function startHold() {
-    setPhase(current => current === 'ready' || current === 'done' ? 'holding' : current)
+  function start(next: 'holding' | 'playing') {
+    if (!canStart) return
+    setElapsed(0)
+    setPhase(next)
   }
 
   function releaseHold() {
@@ -34,28 +54,33 @@ function PressPanel({ assisted }: { assisted: boolean }) {
   }
 
   return (
-    <article className="demo-card" aria-labelledby={id} data-mode={assisted ? 'assisted' : 'standard'} data-phase={phase}
-      style={{ '--hold-time': `${holdTime}ms` } as CSSProperties}>
+    <article className="demo-card" aria-labelledby={id} data-mode={assisted ? 'assisted' : 'standard'} data-phase={phase}>
       <header className="demo-card-header">
         <h3 id={id}>{title}</h3>
         <p>{assisted ? 'The weight is designed to assist the push.' : 'Your hand supplies the push.'}</p>
       </header>
-      <div className="scene" aria-hidden="true">
-        <div className="board">
-          <div className="dough"><i className="imprint" /></div>
-          <div className="metal-cutter"><i /><i /><i /></div>
+      <div className="scene">
+        <div aria-hidden="true">
+          <div className="board">
+            <div className="dough" />
+            <i className="imprint" />
+            <div className="metal-cutter" />
+          </div>
+          {assisted && (
+            <>
+              <div className="device-shadow" />
+              <div className="device">
+                <div className="device-body"><i /><span>✦</span></div>
+                <div className="device-top" />
+              </div>
+              <span className="weight-label">4 lb internal weight</span>
+            </>
+          )}
+          <img className="press-hand" src={image('press-hand')} alt="" />
         </div>
-        {assisted && (
-          <>
-            <div className="device-shadow" />
-            <div className="device">
-              <div className="device-body"><i /><span>✦</span></div>
-              <div className="device-top" />
-            </div>
-            <span className="weight-label">4 lb internal weight</span>
-          </>
-        )}
-        <img className="press-hand" src={image('press-hand')} alt="" />
+        <div className="press-timer" aria-live="off">
+          <span>Simulated press time</span> <strong>{(displayTime / 1000).toFixed(1)} s</strong>
+        </div>
       </div>
       <div className="demo-toolbar">
         <button
@@ -64,9 +89,9 @@ function PressPanel({ assisted }: { assisted: boolean }) {
           aria-disabled={busy}
           aria-label={`Hold to press: ${title}`}
           onPointerDown={event => {
-            if (!event.isPrimary || event.button !== 0 || busy) return
+            if (!event.isPrimary || event.button !== 0 || !canStart) return
             event.currentTarget.setPointerCapture(event.pointerId)
-            startHold()
+            start('holding')
           }}
           onLostPointerCapture={releaseHold}
           onPointerUp={releaseHold}
@@ -75,7 +100,7 @@ function PressPanel({ assisted }: { assisted: boolean }) {
           onKeyDown={event => {
             if (event.key !== ' ' && event.key !== 'Enter') return
             event.preventDefault()
-            if (!event.repeat) startHold()
+            if (!event.repeat) start('holding')
           }}
           onKeyUp={event => {
             if (event.key !== ' ' && event.key !== 'Enter') return
@@ -83,7 +108,7 @@ function PressPanel({ assisted }: { assisted: boolean }) {
             releaseHold()
           }}
         >
-          <span className="hold-ring" aria-hidden="true" />
+          <span className="hold-ring" aria-hidden="true" style={{ '--fill': `${displayTime / holdTime * 100}%` } as CSSProperties} />
           Hold to press
         </button>
         <button
@@ -91,13 +116,17 @@ function PressPanel({ assisted }: { assisted: boolean }) {
           type="button"
           aria-label={`Tap to play: ${title}`}
           aria-disabled={busy || phase === 'holding'}
-          onClick={() => setPhase(current => current === 'ready' || current === 'done' ? 'playing' : current)}
+          onClick={() => start('playing')}
         >
           Tap to play
         </button>
       </div>
       <p className="cut-status" role="status">
-        {phase === 'done' ? (assisted ? 'Star cut. A baking partner lifts the device and cutter.' : 'Star cut. The cutter lifts to reveal the shape.') : ''}
+        {finished
+          ? (assisted ? 'That felt easier! There’s the star.' : 'Whew! There’s the star.')
+          : !canStart
+            ? (assisted ? 'A little help with the push…' : 'Hmm… a little more push.')
+            : ''}
       </p>
     </article>
   )
@@ -116,7 +145,6 @@ function PressDemo() {
           <PressPanel assisted={false} />
           <PressPanel assisted />
         </div>
-        <p className="demo-note">Illustrative demo. The fill speeds suggest effort. Actual force and hold times require physical testing.</p>
       </div>
     </section>
   )
@@ -220,7 +248,6 @@ function App() {
       <main id="content">
         <section className="shell hero" id="top">
           <div className="hero-copy">
-            <p className="section-label"><span aria-hidden="true">✦</span> Design Day</p>
             <h1>A part in<br />every <em>press.</em></h1>
             <p className="hero-intro">There’s a moment in making Christmas cookies when you lift the cutter and see the shape you made.</p>
             <p>Our client has limited mobility, which makes pressing a standard cutter through dough difficult. We designed a weighted aid so she can take part in the press while a baking partner handles setup and lifting.</p>
@@ -228,7 +255,6 @@ function App() {
           </div>
           <figure className="hero-photo">
             <img src={image('hero')} alt="Illustration of a hand pressing the cream top of the purple prototype above a star cutter and cookie dough." width="639" height="485" fetchPriority="high" />
-            <figcaption><span aria-hidden="true">✦</span> Illustrated baking setup</figcaption>
           </figure>
         </section>
 
