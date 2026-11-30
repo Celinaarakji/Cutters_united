@@ -52,7 +52,7 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 .problem-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(1.6rem, 6vw, 6rem); align-items: center; padding-block: clamp(2.8rem, 5vw, 5rem); }
 .problem-grid img { width: 100%; height: auto; border-radius: 1.2rem; }
 .problem-grid h2 { font-size: clamp(2.25rem, 4.4vw, 4.3rem); }
-.problem-grid p:last-child, .small-grid p:last-child { max-width: 49ch; margin-top: .9rem; color: var(--muted); }
+.problem-grid p:last-child { max-width: 49ch; margin-top: .9rem; color: var(--muted); }
 
 .demo-section { background: #351f37; color: #fff5e7; padding-block: clamp(3.4rem, 7vw, 7rem); }
 .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
@@ -216,13 +216,6 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 .parts div:first-child { border-top: 1px solid var(--line); }
 .parts dt { font-weight: 750; margin-bottom: .2rem; }
 .parts dd { color: var(--muted); }
-.small-section { background: #f3e7ee; border-block: 1px solid #e9d7e2; }
-.small-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(1.4rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 5rem); }
-.small-grid h2 { font-size: clamp(2.4rem, 4.8vw, 4.5rem); }
-.small-grid figure { border-radius: 1.2rem; overflow: hidden; border: 1px solid #ead8cb; background: #faebdd; }
-.small-grid img { width: 100%; }
-.small-grid figcaption { display: grid; grid-template-columns: 1.1fr .9fr; gap: .35rem; text-align: center; font-size: .85rem; font-weight: 650; color: var(--muted); padding: .65rem .4rem; }
-
 .team-photo { position: relative; overflow: hidden; border-radius: 1.45rem; margin-block: 1.6rem 1rem; background: #ebdfd4; }
 .team-photo img { width: 100%; height: auto; }
 .team-members { list-style: none; padding: 0; margin: 0; }
@@ -253,7 +246,7 @@ footer { border-top: 1px solid var(--line); }
   .header-inner { flex-wrap: wrap; justify-content: center; gap: 0 .95rem; padding-block: .65rem; }
   nav { justify-content: center; }
   nav a { font-size: .85rem; }
-  .hero, .problem-grid, .demo-grid, .prototype-grid, .small-grid { grid-template-columns: 1fr; }
+  .hero, .problem-grid, .demo-grid, .prototype-grid { grid-template-columns: 1fr; }
   .hero { padding-top: 2.7rem; }
   .hero h1 { font-size: clamp(3.65rem, 14vw, 5.5rem); }
   .hero-photo img { aspect-ratio: 1.28; }
