@@ -3,6 +3,7 @@ import '@fontsource-variable/fraunces'
 import '@fontsource-variable/fraunces/wght-italic.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
+import { CompactPrototype } from './CompactPrototype'
 import { team, type TeamMember } from './team'
 import './styles.css'
 
@@ -272,19 +273,7 @@ function App() {
         <PressDemo />
         <Prototype />
 
-        <section className="small-section">
-          <div className="shell small-grid">
-            <div>
-              <p className="section-label">In development</p>
-              <h2>A smaller prototype.</h2>
-              <p>We’re exploring a more compact housing with internal weights and a twist-lock lid. The locking mechanism is still in development.</p>
-            </div>
-            <figure>
-              <img src={image('small')} alt="Orange housing and weights alongside an illustration of the smaller prototype with its proposed twist-lock lid." loading="lazy" />
-              <figcaption><span>Housing and weights</span><span>Proposed lid concept</span></figcaption>
-            </figure>
-          </div>
-        </section>
+        <CompactPrototype />
 
         <Team />
       </main>
