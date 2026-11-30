@@ -1,80 +1,122 @@
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/fraunces'
 import '@fontsource-variable/fraunces/wght-italic.css'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import { team, type TeamMember } from './team'
 import './styles.css'
 
 const image = (name: string) => `${import.meta.env.BASE_URL}images/${name}.webp`
 
-function PressDemo() {
-  const [phase, setPhase] = useState<'ready' | 'pressing' | 'revealing' | 'done'>('ready')
+function PressPanel({ assisted }: { assisted: boolean }) {
+  const [phase, setPhase] = useState<'ready' | 'holding' | 'playing' | 'cutting' | 'done'>('ready')
+  const holdTime = assisted ? 850 : 2200
+  const title = assisted ? 'With Cutters United' : 'Standard cutter'
+  const id = assisted ? 'assisted-press' : 'standard-press'
+  const busy = phase === 'playing' || phase === 'cutting'
 
   useEffect(() => {
-    if (phase !== 'pressing' && phase !== 'revealing') return
+    if (phase === 'ready' || phase === 'done') return
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const next = phase === 'pressing' ? 'revealing' : 'done'
-    const duration = phase === 'pressing' ? 780 : 680
-    const timer = window.setTimeout(() => setPhase(next), reducedMotion ? 200 : duration)
+    const cutting = phase === 'cutting'
+    const timer = window.setTimeout(() => {
+      setPhase(current => current === phase ? (cutting ? 'done' : 'cutting') : current)
+    }, cutting ? 450 : holdTime)
     return () => window.clearTimeout(timer)
-  }, [phase])
+  }, [phase, holdTime])
 
-  const busy = phase === 'pressing' || phase === 'revealing'
-  const step = phase === 'ready' ? 0 : phase === 'pressing' ? 1 : 2
-  const descriptions = [
-    'A baking partner has positioned the device over the star cutter.',
-    'The printed top moves down as the cutter presses into the dough.',
-    'A baking partner lifts the device and cutter to reveal the star.',
-  ]
+  function startHold() {
+    setPhase(current => current === 'ready' || current === 'done' ? 'holding' : current)
+  }
 
-  function press() {
-    if (busy) return
-    setPhase(phase === 'done' ? 'ready' : 'pressing')
+  function releaseHold() {
+    setPhase(current => current === 'holding' ? 'ready' : current)
   }
 
   return (
+    <article className="demo-card" aria-labelledby={id} data-mode={assisted ? 'assisted' : 'standard'} data-phase={phase}
+      style={{ '--hold-time': `${holdTime}ms` } as CSSProperties}>
+      <header className="demo-card-header">
+        <h3 id={id}>{title}</h3>
+        <p>{assisted ? 'The weight is designed to assist the push.' : 'Your hand supplies the push.'}</p>
+      </header>
+      <div className="scene" aria-hidden="true">
+        <div className="board">
+          <div className="dough"><i className="imprint" /></div>
+          <div className="metal-cutter"><i /><i /><i /></div>
+        </div>
+        {assisted && (
+          <>
+            <div className="device-shadow" />
+            <div className="device">
+              <div className="device-body"><i /><span>✦</span></div>
+              <div className="device-top" />
+            </div>
+            <span className="weight-label">4 lb internal weight</span>
+          </>
+        )}
+        <img className="press-hand" src={image('press-hand')} alt="" />
+      </div>
+      <div className="demo-toolbar">
+        <button
+          className="button button-light hold-button"
+          type="button"
+          aria-disabled={busy}
+          aria-label={`Hold to press: ${title}`}
+          onPointerDown={event => {
+            if (!event.isPrimary || event.button !== 0 || busy) return
+            event.currentTarget.setPointerCapture(event.pointerId)
+            startHold()
+          }}
+          onLostPointerCapture={releaseHold}
+          onPointerUp={releaseHold}
+          onPointerCancel={releaseHold}
+          onBlur={releaseHold}
+          onKeyDown={event => {
+            if (event.key !== ' ' && event.key !== 'Enter') return
+            event.preventDefault()
+            if (!event.repeat) startHold()
+          }}
+          onKeyUp={event => {
+            if (event.key !== ' ' && event.key !== 'Enter') return
+            event.preventDefault()
+            releaseHold()
+          }}
+        >
+          <span className="hold-ring" aria-hidden="true" />
+          Hold to press
+        </button>
+        <button
+          className="tap-button"
+          type="button"
+          aria-label={`Tap to play: ${title}`}
+          aria-disabled={busy || phase === 'holding'}
+          onClick={() => setPhase(current => current === 'ready' || current === 'done' ? 'playing' : current)}
+        >
+          Tap to play
+        </button>
+      </div>
+      <p className="cut-status" role="status">
+        {phase === 'done' ? (assisted ? 'Star cut. A baking partner lifts the device and cutter.' : 'Star cut. The cutter lifts to reveal the shape.') : ''}
+      </p>
+    </article>
+  )
+}
+
+function PressDemo() {
+  return (
     <section id="demo" className="demo-section">
-      <div className="shell demo-grid">
+      <div className="shell">
         <div className="demo-copy">
           <p className="section-label">Interactive demo</p>
-          <h2>Make a star.</h2>
-          <p>In this illustration, a baking partner handles setup and lifting. The press is yours.</p>
-          <ol className="steps">
-            {['Partner positions', 'You press', 'Partner lifts'].map((label, index) => (
-              <li key={label} aria-current={step === index ? 'step' : undefined}>
-                <span>{index + 1}</span>{label}
-              </li>
-            ))}
-          </ol>
+          <h2>Same cookie. Two ways to press.</h2>
+          <p>Try both cutters. A baking partner positions and lifts the weighted device. You take the pressing step.</p>
         </div>
-        <div className="demo-card">
-          <div className="scene" data-phase={phase}>
-            <div aria-hidden="true" className="board">
-              <div className="dough"><i className="imprint" /></div>
-              <div className="metal-cutter"><i /><i /><i /></div>
-            </div>
-            <div aria-hidden="true" className="device-shadow" />
-            <div className="device">
-              <div aria-hidden="true" className="device-body"><i /><span>✦</span></div>
-              <button
-                className="device-top"
-                type="button"
-                tabIndex={-1}
-                aria-label="Press the printed top"
-                disabled={phase !== 'ready'}
-                onClick={press}
-              />
-            </div>
-          </div>
-          <div className="demo-toolbar">
-            <p role="status">{descriptions[step]}</p>
-            <button className="button button-light" type="button" aria-disabled={busy} onClick={press}>
-              {phase === 'done' ? 'Try again' : busy ? 'Making your star…' : 'Press down'}
-            </button>
-          </div>
+        <div className="demo-grid">
+          <PressPanel assisted={false} />
+          <PressPanel assisted />
         </div>
+        <p className="demo-note">Illustrative demo. The fill speeds suggest effort. Actual force and hold times require physical testing.</p>
       </div>
     </section>
   )
