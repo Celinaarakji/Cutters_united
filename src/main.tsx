@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces/wght-italic.css'
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CompactPrototype } from './CompactPrototype'
+import { Story } from './Story'
 import { team, type TeamMember } from './team'
 import './styles.css'
 
@@ -137,12 +138,12 @@ function PressDemo() {
   return (
     <section id="demo" className="demo-section">
       <div className="shell">
-        <div className="demo-copy">
+        <div className="demo-copy" data-reveal>
           <p className="section-label">Interactive demo</p>
           <h2>Same cookie. Two ways to press.</h2>
           <p>Try both cutters. A baking partner positions and lifts the weighted device. You take the pressing step.</p>
         </div>
-        <div className="demo-grid">
+        <div className="demo-grid" data-reveal>
           <PressPanel assisted={false} />
           <PressPanel assisted />
         </div>
@@ -156,7 +157,7 @@ function Prototype() {
 
   return (
     <section id="prototype" className="shell prototype-section">
-      <div className="section-heading">
+      <div className="section-heading" data-reveal>
         <div>
           <p className="section-label">Cutters United Original</p>
           <h2>Inside the press.</h2>
@@ -166,7 +167,7 @@ function Prototype() {
           <button type="button" aria-pressed={inside} onClick={() => setInside(true)}>Inside</button>
         </div>
       </div>
-      <div className="prototype-grid">
+      <div className="prototype-grid" data-reveal>
         <figure className="prototype-figure" id="prototype-view">
           <img
             src={image(inside ? 'anatomy' : 'prototype')}
@@ -221,9 +222,11 @@ function Team() {
   return (
     <section id="team" className="team-section">
       <div className="shell">
-        <p className="section-label">Cutters United</p>
-        <h2>Meet the team.</h2>
-        <figure className="team-photo">
+        <div data-reveal>
+          <p className="section-label">Cutters United</p>
+          <h2>Meet the team.</h2>
+        </div>
+        <figure className="team-photo" data-reveal>
           <img src={image('team')} width="1196" height="734" alt="The five members of Cutters United standing together in formal attire." loading="lazy" />
           <ol className="team-members" aria-label="Team contacts in photo order, left to right">
             {team.map(member => (
@@ -240,7 +243,43 @@ function Team() {
   )
 }
 
+function useReveal() {
+  useEffect(() => {
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(item => item.dataset.reveal = 'shown')
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        (entry.target as HTMLElement).dataset.reveal = 'shown'
+        observer.unobserve(entry.target)
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
+    items.forEach(item => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+}
+
+function useActiveSection() {
+  const [active, setActive] = useState('')
+  useEffect(() => {
+    const sections = ['demo', 'prototype', 'compact', 'team'].map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    sections.forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+  return active
+}
+
+const navLinks = [['demo', 'Try the press'], ['prototype', 'Original'], ['compact', 'Compact'], ['team', 'The team']]
+
 function App() {
+  useReveal()
+  const active = useActiveSection()
   return (
     <>
       <a className="skip-link" href="#content">Skip to content</a>
@@ -248,36 +287,26 @@ function App() {
         <div className="shell header-inner">
           <a className="brand" href="#top"><span aria-hidden="true">✦</span> Cutters United</a>
           <nav aria-label="Main navigation">
-            <a href="#demo">Try the press</a>
-            <a href="#prototype">Original</a>
-            <a href="#compact">Compact</a>
-            <a href="#team">The team</a>
+            {navLinks.map(([id, label]) => (
+              <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</a>
+            ))}
           </nav>
         </div>
       </header>
       <main id="content">
         <section className="shell hero" id="top">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal>
             <h1>A part in<br />every <em>press.</em></h1>
             <p className="hero-intro">Make the cookies. Share the moment.</p>
             <p>Meet the Cutters United Original, a cookie-cutting aid designed to make pressing easier, from Christmas stars to weekend cookies.</p>
             <a className="button" href="#demo">Try the press</a>
           </div>
-          <figure className="hero-photo">
+          <figure className="hero-photo" data-reveal>
             <img src={image('hero')} alt="Illustration of a hand pressing the cream top of the purple prototype above a star cutter and cookie dough." width="639" height="485" fetchPriority="high" />
           </figure>
         </section>
 
-        <section className="problem-section">
-          <div className="shell problem-grid">
-            <img src={image('cookie-reveal')} alt="Illustration of the Original beside a star-shaped cut in cookie dough." width="640" height="487" loading="lazy" />
-            <div>
-              <p className="section-label">Why we built it</p>
-              <h2>Room for one more baker.</h2>
-              <p>Pressing a cookie cutter through dough is tough for our client. We built the Original so a baking partner can set the cutter in place and lift it afterward, leaving the press to her.</p>
-            </div>
-          </div>
-        </section>
+        <Story />
 
         <PressDemo />
         <Prototype />
