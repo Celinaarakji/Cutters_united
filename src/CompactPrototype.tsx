@@ -109,10 +109,10 @@ export function CompactPrototype() {
       <div className="shell">
         <div className="compact-intro">
           <div>
-            <p className="section-label">Next in development</p>
-            <h2 id="compact-title">Find the right press.</h2>
+            <p className="section-label">Second prototype · In development</p>
+            <h2 id="compact-title">Cutters United Compact.</h2>
           </div>
-          <p>Explore a compact, adjustable-weight prototype. Change the dough, then see how the same set of weights performs.</p>
+          <p>The next design in our lineup pairs a smaller body with adjustable weights. Pick a dough and see how the Compact might handle it.</p>
         </div>
 
         <div className="compact-workbench" data-dough={dough} data-locked={locked} data-pressing={pressing} data-result={result ?? 'none'}>
