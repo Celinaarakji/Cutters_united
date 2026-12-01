@@ -265,7 +265,7 @@ function useReveal() {
 function useActiveSection() {
   const [active, setActive] = useState('')
   useEffect(() => {
-    const sections = ['demo', 'prototype', 'compact', 'team'].map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    const sections = ['story', 'demo', 'prototype', 'compact', 'team'].map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id)
     }, { rootMargin: '-45% 0px -50% 0px' })
@@ -275,7 +275,7 @@ function useActiveSection() {
   return active
 }
 
-const navLinks = [['demo', 'Try the press'], ['prototype', 'Original'], ['compact', 'Compact'], ['team', 'The team']]
+const navLinks = [['story', 'Our story'], ['demo', 'Try the press'], ['prototype', 'Original'], ['compact', 'Compact'], ['team', 'The team']]
 
 function App() {
   useReveal()
