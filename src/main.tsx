@@ -154,10 +154,6 @@ function PressDemo() {
           <PressPanel assisted={false} />
           <PressPanel assisted />
         </div>
-        <dl className="demo-compare">
-          <div data-tone="bad"><dt>Standard Cutter</dt><dd><strong>2.2 s</strong> of hard pushing, and the star still doesn’t cut</dd></div>
-          <div data-tone="good"><dt>With the Original</dt><dd><strong>0.9 s</strong> light press, clean star every time</dd></div>
-        </dl>
       </div>
     </section>
   )
@@ -197,17 +193,17 @@ function Prototype() {
           </ul>
           <dl className="parts">
             <div>
-              <dt><span className="part-icon" aria-hidden="true">01</span>Soft-touch press surface</dt>
+              <dt><span className="part-icon" aria-hidden="true">✦</span>Soft-touch press surface</dt>
               <dd>A broad, domed printed top sits over a sponge layer. Force is spread across the whole palm instead of the fingertips, and the sponge cushions every press.</dd>
               <dd className="pros"><span>Wide contact area</span><span>Gentle on joints</span></dd>
             </div>
             <div>
-              <dt><span className="part-icon" aria-hidden="true">02</span>4 lb gravity assist</dt>
+              <dt><span className="part-icon" aria-hidden="true">✦</span>4 lb gravity assist</dt>
               <dd>A dense 4 lb weight sits low in the housing and adds about 18 N of steady downward force. She guides the press, and gravity drives the Cutter through the dough.</dd>
               <dd className="pros"><span>Less grip needed</span><span>Stable, low centre of mass</span></dd>
             </div>
             <div>
-              <dt><span className="part-icon" aria-hidden="true">03</span>Swappable Cutter</dt>
+              <dt><span className="part-icon" aria-hidden="true">✦</span>Swappable Cutter</dt>
               <dd>The 3D-printed housing rests on a separate Cutter, so you can swap shapes in seconds. Her baking partner lifts it away to reveal each cookie.</dd>
               <dd className="pros"><span>Any shape, one device</span><span>No moving parts</span></dd>
             </div>
@@ -326,7 +322,7 @@ function App() {
       <main id="content">
         <section className="hero-section" id="top">
           <div className="hero-sprinkles" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, index) => <i key={index} />)}
+            {Array.from({ length: 26 }, (_, index) => <i key={index} />)}
           </div>
           <div className="shell hero">
             <div className="hero-copy">
