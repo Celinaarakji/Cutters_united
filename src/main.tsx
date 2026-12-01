@@ -13,7 +13,7 @@ function PressPanel({ assisted }: { assisted: boolean }) {
   const [phase, setPhase] = useState<'ready' | 'holding' | 'playing' | 'cutting' | 'revealing' | 'done'>('ready')
   const [elapsed, setElapsed] = useState(0)
   const holdTime = assisted ? 900 : 2200
-  const title = assisted ? 'With Cutters United' : 'Standard cutter'
+  const title = assisted ? 'With the Original' : 'Standard cutter'
   const id = assisted ? 'assisted-press' : 'standard-press'
   const busy = phase === 'playing' || phase === 'cutting' || phase === 'revealing'
   const canStart = phase === 'ready' || phase === 'done'
@@ -158,7 +158,7 @@ function Prototype() {
     <section id="prototype" className="shell prototype-section">
       <div className="section-heading">
         <div>
-          <p className="section-label">The purple prototype</p>
+          <p className="section-label">Cutters United Original</p>
           <h2>Inside the press.</h2>
         </div>
         <div className="switch" role="group" aria-label="Prototype view">
@@ -187,12 +187,23 @@ function Prototype() {
   )
 }
 
-function ContactLinks({ member }: { member: TeamMember }) {
+function ContactLinks({ member, name }: { member: TeamMember; name: string }) {
   return (
     <div className="contact-links">
-      {member.email && <a href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>✉</a>}
-      {member.linkedIn && <a href={member.linkedIn} aria-label={`${member.name} on LinkedIn`}>in</a>}
-      {member.github && <a href={member.github} aria-label={`${member.name} on GitHub`}><GitHubIcon /></a>}
+      <a href={`mailto:${member.email}`} aria-label={`Email ${name}`}>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m4 7 8 6 8-6" />
+        </svg>
+      </a>
+      {member.linkedIn && (
+        <a href={member.linkedIn} aria-label={`${name} on LinkedIn`}>
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 18.5H5V9.3h3ZM6.5 8a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 18.5h-3v-4.6c0-1.1 0-2.4-1.5-2.4s-1.8 1.2-1.8 2.3v4.7h-3V9.3h2.9v1.3h.1a3.2 3.2 0 0 1 2.8-1.5c3 0 3.5 1.9 3.5 4.4Z" />
+          </svg>
+        </a>
+      )}
+      {member.github && <a href={member.github} aria-label={`${name} on GitHub`}><GitHubIcon /></a>}
     </div>
   )
 }
@@ -206,6 +217,8 @@ function GitHubIcon() {
 }
 
 function Team() {
+  const photoPositions = ['Leftmost', 'Second from left', 'Center', 'Second from right', 'Rightmost']
+
   return (
     <section id="team" className="team-section">
       <div className="shell">
@@ -213,20 +226,16 @@ function Team() {
         <h2>Meet the team.</h2>
         <figure className="team-photo">
           <img src={image('team')} width="1196" height="734" alt="The five members of Cutters United standing together in formal attire." loading="lazy" />
-          {team.length > 0 && (
-            <ol className="team-members" aria-label="Team members, left to right">
-              {team.map(member => (
-                <li key={member.name}>
-                  <span>{member.name}</span>
-                  <ContactLinks member={member} />
-                </li>
-              ))}
-            </ol>
-          )}
+          <ol className="team-members" aria-label="Team contacts in photo order, left to right">
+            {team.map((member, index) => (
+              <li key={member.email}>
+                <span className={member.name ? undefined : 'team-position'}>{member.name ?? photoPositions[index]}</span>
+                  <ContactLinks member={member} name={member.name ?? `team member (${photoPositions[index].toLowerCase()})`} />
+              </li>
+            ))}
+          </ol>
         </figure>
-        <a className="developer-credit" href="https://github.com/Celinaarakji" aria-label="Website developer Celina Arakji on GitHub">
-          <span><GitHubIcon /></span> Website developer · Celina Arakji
-        </a>
+        <p className="developer-credit">Website by Celina Arakji</p>
       </div>
     </section>
   )
@@ -241,7 +250,8 @@ function App() {
           <a className="brand" href="#top"><span aria-hidden="true">✦</span> Cutters United</a>
           <nav aria-label="Main navigation">
             <a href="#demo">Try the press</a>
-            <a href="#prototype">The design</a>
+            <a href="#prototype">Original</a>
+            <a href="#compact">Compact</a>
             <a href="#team">The team</a>
           </nav>
         </div>
@@ -250,8 +260,8 @@ function App() {
         <section className="shell hero" id="top">
           <div className="hero-copy">
             <h1>A part in<br />every <em>press.</em></h1>
-            <p className="hero-intro">There’s a moment in making Christmas cookies when you lift the cutter and see the shape you made.</p>
-            <p>Our client has limited mobility, which makes pressing a standard cutter through dough difficult. We designed a weighted aid so she can take part in the press while a baking partner handles setup and lifting.</p>
+            <p className="hero-intro">Make the cookies. Share the moment.</p>
+            <p>Meet the Cutters United Original, a cookie-cutting aid designed to make pressing easier, from Christmas stars to weekend cookies.</p>
             <a className="button" href="#demo">Try the press</a>
           </div>
           <figure className="hero-photo">
@@ -261,11 +271,11 @@ function App() {
 
         <section className="problem-section">
           <div className="shell problem-grid">
-            <img src={image('cutter')} alt="The thin metal rim of a star cookie cutter sitting on rolled dough." width="403" height="192" loading="lazy" />
+            <img src={image('cookie-reveal')} alt="Illustration of the Original beside a star-shaped cut in cookie dough." width="640" height="487" loading="lazy" />
             <div>
               <p className="section-label">Why we built it</p>
-              <h2>The hard part is the push.</h2>
-              <p>A standard cutter concentrates the push on its narrow rim. Our device gives the participant a broad top to press while a baking partner handles the steps around it.</p>
+              <h2>Room for one more baker.</h2>
+              <p>Pressing a cookie cutter through dough is tough for our client. We built the Original so a baking partner can set the cutter in place and lift it afterward, leaving the press to her.</p>
             </div>
           </div>
         </section>
