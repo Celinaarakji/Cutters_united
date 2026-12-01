@@ -114,9 +114,11 @@ export function CompactPrototype() {
       <div className="shell">
         <div className="compact-hero" data-reveal>
           <div className="compact-hero-copy">
-            <p className="new-badge"><span aria-hidden="true">✦</span> New idea · In development</p>
-            <h2 id="compact-title">Meet the Cutters United Compact.</h2>
-            <p className="compact-lede">Our second prototype. It’s smaller and lighter, and its weight adjusts to the dough. Softer dough needs a light touch and firmer dough needs more push, so you load just the weight you need.</p>
+            <p className="new-badge"><span aria-hidden="true">✦</span> New in the lineup</p>
+            <h2 id="compact-title">The Compact.</h2>
+            <p className="compact-tagline">Made to fit. <em>Made to adjust.</em></p>
+            <p className="compact-sibling">The Original’s little sibling.</p>
+            <p className="compact-lede">It’s smaller and lighter, and its weight adjusts to the dough. Softer dough needs a light touch and firmer dough needs more push, so you load just the weight you need.</p>
           </div>
           <ul className="compact-features">
             <li><span className="feature-icon" aria-hidden="true">◎</span><div><strong>Narrower body</strong><p>A smaller diameter that’s easier to handle and store.</p></div></li>

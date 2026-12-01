@@ -2,6 +2,9 @@
 .compact-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .compact-hero h2 { color: #3c2d68; }
 .new-badge { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .9rem; padding: .4rem .85rem; border-radius: 999px; background: linear-gradient(100deg, #f08a3c, #e0524a); color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 16px #e0524a40; }
+.compact-tagline { margin-top: .5rem; font: 550 clamp(1.5rem, 2.8vw, 2.2rem)/1.15 var(--display); letter-spacing: -.03em; color: #3c2d68; }
+.compact-tagline em { color: #d0642a; }
+.compact-sibling { margin-top: .5rem; font: italic 450 clamp(1.05rem, 1.6vw, 1.25rem)/1.4 var(--display); color: #584386; }
 .compact-lede { margin-top: 1rem; max-width: 46ch; color: var(--muted); font-size: 1.05rem; }
 .compact-features { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .compact-features li { display: flex; gap: .85rem; align-items: start; padding: .95rem 1.05rem; border-radius: 1rem; background: #fdf8f2; border: 1px solid #ded6ef; }
