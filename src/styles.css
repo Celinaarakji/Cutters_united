@@ -292,19 +292,25 @@ footer a:hover { text-decoration: underline; }
 .pros { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
 .pros span { display: inline-flex; align-items: center; gap: .3rem; padding: .22rem .6rem; border-radius: 999px; background: #e7f5ea; color: #2c6a3d; font-size: .78rem; font-weight: 750; }
 .pros span::before { content: '✓'; font-size: .75rem; }
-.team-photo { position: relative; overflow: hidden; border-radius: 1.45rem; margin-block: 1.6rem 1rem; background: #ebdfd4; }
+.team-section { background: radial-gradient(ellipse 70% 50% at 50% 0%, #f3e3d3, transparent 70%), var(--cream); }
+.team-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem 3rem; }
+.team-heading > p { max-width: 44ch; color: var(--muted); }
+.team-photo { position: relative; overflow: hidden; border-radius: 1.8rem; margin-block: 1.8rem 1.1rem; background: #ebdfd4; border: 8px solid #fffaf3; box-shadow: 0 30px 60px #4a2b3a2e, 0 6px 16px #4a2b3a1a; }
 .team-photo img { width: 100%; height: auto; }
+.team-photo::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, #1f1220d9); pointer-events: none; }
 .team-members { list-style: none; padding: 0; margin: 0; }
-.team-members li { position: absolute; top: 2.5%; transform: translateX(-50%); width: max-content; text-align: center; padding: .28rem .45rem; background: var(--cream); border-radius: .65rem; box-shadow: 0 3px 13px #3a24303d; font-size: .88rem; font-weight: 750; }
-.team-members li:nth-child(1) { left: 13%; }
-.team-members li:nth-child(2) { left: 32%; }
+.team-members li { position: absolute; z-index: 1; bottom: 4%; transform: translateX(-50%); width: max-content; display: grid; justify-items: center; gap: .35rem; text-align: center; color: #fff8ee; }
+.member-name { font: 600 clamp(1rem, 1.6vw, 1.3rem)/1.1 var(--display); letter-spacing: -.01em; text-shadow: 0 2px 10px #00000066; }
+.team-members li:nth-child(1) { left: 14%; }
+.team-members li:nth-child(2) { left: 33%; }
 .team-members li:nth-child(3) { left: 51%; }
-.team-members li:nth-child(4) { left: 67%; }
+.team-members li:nth-child(4) { left: 66%; }
 .team-members li:nth-child(5) { left: 87%; }
-.contact-links { display: flex; justify-content: center; gap: .15rem; }
-.contact-links a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: .5rem; text-decoration: none; }
-.contact-links a:hover { background: #f0ddeb; }
-.developer-credit { color: var(--muted); font-size: .9rem; }
+.contact-links { display: flex; justify-content: center; gap: .3rem; }
+.contact-links a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; text-decoration: none; background: #fff8ee26; border: 1px solid #fff8ee55; color: #fff8ee; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .2s, color .2s, transform .2s; }
+.contact-links a:hover { background: #fff8ee; color: var(--plum); transform: translateY(-2px); }
+.developer-credit { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .9rem; border-radius: 999px; background: #fffaf3; border: 1px solid var(--line); color: var(--muted); font-size: .88rem; font-weight: 600; }
+.developer-credit span { color: #e0a43a; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 75px; font-size: .9rem; font-weight: 650; }
 
@@ -331,8 +337,11 @@ footer { border-top: 1px solid var(--line); }
 .hero-photo[data-reveal] { transition-delay: .1s; }
 
 @media (max-width: 960px) {
-  .team-members { display: grid; gap: .4rem; padding: .65rem; }
-  .team-members li { position: static; transform: none; max-width: none; width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; }
+  .team-photo::after { display: none; }
+  .team-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; padding: .75rem; background: #fffaf3; }
+  .team-members li { position: static; transform: none; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .5rem .5rem .85rem; border-radius: .9rem; background: var(--cream); border: 1px solid var(--line); color: var(--plum); }
+  .member-name { text-shadow: none; font-size: 1.05rem; text-align: left; }
+  .contact-links a { background: #f0e6ee; border-color: #e3d3dd; color: var(--plum); }
 }
 @media (max-width: 840px) {
   .hero { gap: 1.7rem; }

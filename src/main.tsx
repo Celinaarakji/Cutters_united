@@ -248,22 +248,25 @@ function Team() {
   return (
     <section id="team" className="team-section">
       <div className="shell">
-        <div data-reveal>
-          <p className="section-label">Cutters United</p>
-          <h2>Meet the team.</h2>
+        <div className="team-heading" data-reveal>
+          <div>
+            <p className="section-label">The people behind the press</p>
+            <h2>Meet the team.</h2>
+          </div>
+          <p>Five teammates, one goal: making sure our client gets her turn at the best part of baking. Say hi, ask about the build, or tell us what you’d bake first.</p>
         </div>
         <figure className="team-photo" data-reveal>
           <img src={image('team')} width="1196" height="734" alt="The five members of Cutters United standing together in formal attire." loading="lazy" />
           <ol className="team-members" aria-label="Team contacts in photo order, left to right">
             {team.map(member => (
               <li key={member.email}>
-                <span>{member.name}</span>
+                <span className="member-name">{member.name}</span>
                 <ContactLinks member={member} />
               </li>
             ))}
           </ol>
         </figure>
-        <p className="developer-credit">Website by Celina Arakji</p>
+        <p className="developer-credit"><span aria-hidden="true">✦</span> Website designed and built by Celina Arakji</p>
       </div>
     </section>
   )
