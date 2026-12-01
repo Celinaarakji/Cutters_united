@@ -309,15 +309,26 @@ const navLinks = [['story', 'Our story'], ['demo', 'Try the press'], ['prototype
 function App() {
   useReveal()
   const active = useActiveSection()
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!menuOpen) return
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [menuOpen])
   return (
     <>
       <a className="skip-link" href="#content">Skip to content</a>
-      <header className="site-header">
+      <header className="site-header" data-menu={menuOpen}>
         <div className="shell header-inner">
           <a className="brand" href="#top"><span aria-hidden="true">✦</span> Cutters United</a>
-          <nav aria-label="Main navigation">
+          <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(open => !open)}>
+            <span className="menu-icon" aria-hidden="true"><i /><i /><i /></span>
+            {menuOpen ? 'Close' : 'Menu'}
+          </button>
+          <nav id="main-nav" aria-label="Main navigation">
             {navLinks.map(([id, label]) => (
-              <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</a>
+              <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
             ))}
           </nav>
         </div>

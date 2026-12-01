@@ -85,7 +85,11 @@ fieldset.compact-step { margin: 0 0 .55rem; padding: .8rem .9rem; border: 1.5px 
 
 @media (max-width: 720px) {
   .compact-workbench, .compact-hero { grid-template-columns: 1fr; }
-  .compact-scene { min-height: 330px; }
+  /* keep the device in view while working through the steps */
+  .compact-workbench { overflow: clip; }
+  .compact-scene { position: sticky; top: 60px; z-index: 7; min-height: 290px; box-shadow: 0 10px 18px #4a2b3a1f; }
+  .compact-controls { padding: 1rem .8rem; }
+  .compact-step { padding: .7rem .75rem; }
 }
 
 /* result feedback on the simulation itself */
