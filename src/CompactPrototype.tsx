@@ -5,9 +5,9 @@ const doughs = { Soft: 1, Medium: 2, Firm: 3 }
 type Dough = keyof typeof doughs
 type Result = 'shallow' | 'clean' | 'squashed'
 const feedback: Record<Result, string> = {
-  shallow: 'Hmm… it didn’t cut all the way. Try one more disc.',
-  clean: 'That’s the sweet spot! You made a clean star.',
-  squashed: 'Oops… too much push. Try one fewer disc.',
+  shallow: 'Not quite through. Add one more disc and try again.',
+  clean: 'Perfect cut! That’s a clean star.',
+  squashed: 'Too much weight. The star got squashed. Take a disc out.',
 }
 const capacity = 4
 const lockAngle = 60
@@ -104,20 +104,26 @@ export function CompactPrototype() {
     setPressing(true)
   }
 
+  const tone = result === 'clean' ? 'good' : 'bad'
+
   return (
     <section className="compact-section" id="compact" aria-labelledby="compact-title">
       <div className="shell">
-        <div className="compact-intro">
+        <div className="compact-intro" data-reveal>
           <div>
             <p className="section-label">Second prototype · In development</p>
             <h2 id="compact-title">Cutters United Compact.</h2>
           </div>
-          <p>The next design in our lineup pairs a smaller body with adjustable weights. Pick a dough and see how the Compact might handle it.</p>
+          <p>Our next design is smaller and lighter, with weights you can swap in and out. Softer dough needs less push, firmer dough needs more. Pick a dough and find the right weight.</p>
         </div>
 
         <div className="compact-workbench" data-dough={dough} data-locked={locked} data-pressing={pressing} data-result={result ?? 'none'}>
           <div className="compact-scene" aria-hidden="true">
             <div className="compact-phase">{locked ? 'Lid locked' : 'Lid open'}</div>
+            <div className="compact-toast" data-shown={result !== null} data-tone={tone}>
+              <i>{result === 'clean' ? '✓' : '!'}</i>
+              <span>{result ? feedback[result] : ''}</span>
+            </div>
             <div className="board">
               <div className="dough" />
               <i className="imprint" />
@@ -165,7 +171,7 @@ export function CompactPrototype() {
 
             <div className="compact-step">
               <p><strong>{weights} of {capacity} discs loaded</strong></p>
-              <p>{locked ? 'Unlock the lid to change the weights.' : 'Drag discs between the tray and housing, or use the buttons.'}</p>
+              <p>{locked ? 'Unlock the lid to change the weights.' : 'Drag discs between the tray and the housing, or use the buttons.'}</p>
               <div className="compact-actions">
                 <button className="compact-button" type="button" disabled={locked || weights >= capacity} onClick={() => changeWeights(1)}>Add weight</button>
                 <button className="compact-button" type="button" disabled={locked || weights === 0} onClick={() => changeWeights(-1)}>Remove weight</button>
@@ -173,13 +179,13 @@ export function CompactPrototype() {
             </div>
 
             <div className="compact-step">
-              <p>{locked ? 'Lid locked. Ready to press.' : 'Drag the right end of the handle clockwise, or turn it with the button.'}</p>
+              <p>{locked ? 'Lid locked. Ready to press.' : 'Twist the handle clockwise to lock the lid, or use the button.'}</p>
               <div className="compact-actions">
                 <button className="compact-button" type="button" disabled={pressing} onClick={() => changeLock(!locked)}>{locked ? 'Unlock lid' : 'Turn to lock'}</button>
                 <button className="button" type="button" disabled={!locked || pressing} onClick={press}>{pressing ? 'Pressing…' : 'Press'}</button>
               </div>
             </div>
-            <p className="compact-result" role="status">{result ? feedback[result] : ''}</p>
+            <p className="compact-result" role="status" data-tone={tone}>{result ? feedback[result] : ''}</p>
           </div>
           {drag && <div className="compact-disc drag-disc" aria-hidden="true" style={{ left: drag.x, top: drag.y }} />}
         </div>
