@@ -187,7 +187,8 @@ function Prototype() {
   )
 }
 
-function ContactLinks({ member, name }: { member: TeamMember; name: string }) {
+function ContactLinks({ member }: { member: TeamMember }) {
+  const { name } = member
   return (
     <div className="contact-links">
       <a href={`mailto:${member.email}`} aria-label={`Email ${name}`}>
@@ -217,8 +218,6 @@ function GitHubIcon() {
 }
 
 function Team() {
-  const photoPositions = ['Leftmost', 'Second from left', 'Center', 'Second from right', 'Rightmost']
-
   return (
     <section id="team" className="team-section">
       <div className="shell">
@@ -227,10 +226,10 @@ function Team() {
         <figure className="team-photo">
           <img src={image('team')} width="1196" height="734" alt="The five members of Cutters United standing together in formal attire." loading="lazy" />
           <ol className="team-members" aria-label="Team contacts in photo order, left to right">
-            {team.map((member, index) => (
+            {team.map(member => (
               <li key={member.email}>
-                <span className={member.name ? undefined : 'team-position'}>{member.name ?? photoPositions[index]}</span>
-                  <ContactLinks member={member} name={member.name ?? `team member (${photoPositions[index].toLowerCase()})`} />
+                <span>{member.name}</span>
+                <ContactLinks member={member} />
               </li>
             ))}
           </ol>

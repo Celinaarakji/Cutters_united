@@ -232,9 +232,6 @@ nav a:hover, footer a:hover { text-decoration: underline; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 75px; font-size: .9rem; font-weight: 650; }
 
-@media (min-width: 961px) {
-  .team-members .team-position { display: none; }
-}
 @media (max-width: 960px) {
   .team-members { display: grid; gap: .4rem; padding: .65rem; }
   .team-members li { position: static; transform: none; max-width: none; width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; }
