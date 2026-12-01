@@ -19,15 +19,15 @@
 [data-result=squashed] .imprint { transform: translate(-50%, -18%) scale(1.37, .72) skew(-12deg); }
 [data-result=squashed] .imprint::before { transform: scale(.78, .84); }
 
-.compact-tool { position: absolute; top: 15%; left: 55%; width: clamp(126px, 35%, 235px); height: 53%; z-index: 3; transform: translateX(-50%); transition: transform .35s ease, opacity .28s; }
+.compact-tool { position: absolute; top: 15%; left: 55%; width: clamp(104px, 27%, 182px); height: 53%; z-index: 3; transform: translateX(-50%); transition: transform .35s ease, opacity .28s; }
 .compact-workbench[data-pressing=true] .compact-tool { transform: translate(-50%, 9%); }
 .compact-workbench[data-pressing=true] .metal-cutter { transform: translate(-50%, -14%); }
 .compact-workbench[data-result]:not([data-result=none]) .compact-tool { transform: translate(-12%, -52%); opacity: 0; pointer-events: none; }
-.compact-housing { position: absolute; inset: 39% 0 0; border-radius: 50% 50% 48% 48% / 27% 27% 23% 23%; background: repeating-linear-gradient(0deg, #43314c28 0 1px, transparent 1px 3px), linear-gradient(100deg, #473674, #8d79ca 27%, #6951a7 71%, #493572); box-shadow: inset 0 -10px #41356e70, 0 5px 0 #524180, 0 10px 15px #44315b52; }
+.compact-housing { position: absolute; inset: 39% 0 0; border-radius: 50% 50% 48% 48% / 27% 27% 23% 23%; background: repeating-linear-gradient(0deg, #6b2e0e24 0 1px, transparent 1px 3px), linear-gradient(100deg, #c2531a, #f79a4c 27%, #e9772e 71%, #b84d17); box-shadow: inset 0 -10px #9a3f1270, 0 5px 0 #a4461a, 0 10px 15px #6b2e0e52; }
 .compact-housing[data-droppable=true] { outline: 3px dashed #fff0c5; outline-offset: 4px; }
-.compact-well { position: absolute; inset: 0 2.5% auto; height: 50%; border: 5px solid #9c87d4; border-radius: 50%; background: radial-gradient(ellipse at 48% 81%, #5d4b92 12%, #3c2d63 78%); box-shadow: inset 0 3px 4px #2f224d; }
-.compact-post { position: absolute; width: 12%; top: 13%; left: 44%; z-index: 2; border-radius: 45% / 13%; background: linear-gradient(100deg, #ad9be3, #675397); pointer-events: none; }
-.compact-post::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 2; border-radius: 50%; background: #b9a6ec; }
+.compact-well { position: absolute; inset: 0 2.5% auto; height: 50%; border: 5px solid #f6a868; border-radius: 50%; background: radial-gradient(ellipse at 48% 81%, #a9461a 12%, #6e2a0c 78%); box-shadow: inset 0 3px 4px #4a1c07; }
+.compact-post { position: absolute; width: 12%; top: 13%; left: 44%; z-index: 2; border-radius: 45% / 13%; background: linear-gradient(100deg, #ffc08a, #c4581d); pointer-events: none; }
+.compact-post::before { content: ''; position: absolute; inset: 0 0 auto; aspect-ratio: 2; border-radius: 50%; background: #ffcf9e; }
 .compact-disc { display: grid; place-items: center; width: 63px; aspect-ratio: 2.1; border-radius: 50%; background: radial-gradient(ellipse at 45% 30%, #6c6365, #3f363b 75%); box-shadow: 0 4px 0 #32272e, 0 7px 5px #54393635; }
 .compact-disc::before { content: ''; width: 24%; height: 44%; border-radius: 50%; background: #332831; box-shadow: inset 1px 2px 1px #251c22, 0 1px #897b81; }
 .loaded-disc { position: absolute; left: 50%; width: 68%; height: 48%; transform: translateX(-50%); touch-action: none; }
@@ -85,3 +85,5 @@
 .compact-phase { transition: opacity .2s; }
 .compact-result[data-tone=good] { color: #2c7a43; }
 .compact-result[data-tone=bad] { color: #b23a3d; }
+/* smaller Compact housing pairs with a smaller Cutter */
+.compact-scene :is(.metal-cutter, .imprint) { width: 26%; }

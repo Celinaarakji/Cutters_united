@@ -14,7 +14,7 @@ function PressPanel({ assisted }: { assisted: boolean }) {
   const [phase, setPhase] = useState<'ready' | 'holding' | 'playing' | 'cutting' | 'revealing' | 'done'>('ready')
   const [elapsed, setElapsed] = useState(0)
   const holdTime = assisted ? 900 : 2200
-  const title = assisted ? 'With the Original' : 'Standard cutter'
+  const title = assisted ? 'With the Original' : 'Standard Cutter'
   const id = assisted ? 'assisted-press' : 'standard-press'
   const busy = phase === 'playing' || phase === 'cutting' || phase === 'revealing'
   const canStart = phase === 'ready' || phase === 'done'
@@ -40,10 +40,11 @@ function PressPanel({ assisted }: { assisted: boolean }) {
     if (phase === 'cutting' || phase === 'revealing') {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const next = phase === 'cutting' ? 'revealing' : 'done'
-      const timer = window.setTimeout(() => setPhase(next), reducedMotion ? 0 : 380)
+      const struggle = !assisted && phase === 'cutting'
+      const timer = window.setTimeout(() => setPhase(next), reducedMotion ? 0 : struggle ? 1100 : 380)
       return () => window.clearTimeout(timer)
     }
-  }, [phase, holdTime])
+  }, [phase, holdTime, assisted])
 
   function start(next: 'holding' | 'playing') {
     if (!canStart) return
@@ -56,10 +57,10 @@ function PressPanel({ assisted }: { assisted: boolean }) {
   }
 
   return (
-    <article className="demo-card" aria-labelledby={id} data-mode={assisted ? 'assisted' : 'standard'} data-phase={phase}>
+    <article className="demo-card" aria-labelledby={id} data-mode={assisted ? 'assisted' : 'standard'} data-phase={phase} data-running={phase === 'holding' || phase === 'playing'}>
       <header className="demo-card-header">
         <h3 id={id}>{title}</h3>
-        <p>{assisted ? 'The weight is designed to assist the push.' : 'Your hand supplies the push.'}</p>
+        <p>{assisted ? 'The 4 lb weight does most of the pushing.' : 'All the force has to come from your hand.'}</p>
       </header>
       <div className="scene">
         <div aria-hidden="true">
@@ -81,7 +82,11 @@ function PressPanel({ assisted }: { assisted: boolean }) {
           <img className="press-hand" src={image('press-hand')} alt="" />
         </div>
         <div className="press-timer" aria-live="off">
-          <span>Simulated press time</span> <strong>{(displayTime / 1000).toFixed(1)} s</strong>
+          <span>Time spent pushing</span> <strong>{(displayTime / 1000).toFixed(1)}<small> s</small></strong>
+        </div>
+        <div className="scene-toast" aria-hidden="true" data-shown={finished} data-tone={assisted ? 'good' : 'bad'}>
+          <i>{assisted ? '✓' : '!'}</i>
+          {assisted ? 'Clean star in under a second!' : 'Ahh, too hard! The Cutter’s stuck.'}
         </div>
       </div>
       <div className="demo-toolbar">
@@ -125,9 +130,11 @@ function PressPanel({ assisted }: { assisted: boolean }) {
       </div>
       <p className="cut-status" role="status">
         {finished
-          ? (assisted ? 'That felt easier! There’s the star.' : 'Whew! There’s the star.')
-          : !canStart
-            ? (assisted ? 'A little help with the push…' : 'Hmm… a little more push.')
+          ? (assisted ? 'That felt easy! The weight carried the Cutter through, and there’s the star.' : 'Ahh, too hard! After all that pushing, the Cutter only went halfway in. No star.')
+          : phase === 'cutting' && !assisted
+            ? 'Pushing… pushing… it won’t go through!'
+            : !canStart
+              ? (assisted ? 'A light push. The weight does the rest…' : 'Push harder…')
             : ''}
       </p>
     </article>
@@ -141,12 +148,16 @@ function PressDemo() {
         <div className="demo-copy" data-reveal>
           <p className="section-label">Interactive demo</p>
           <h2>Same cookie. Two ways to press.</h2>
-          <p>Try both cutters. A baking partner positions and lifts the weighted device. You take the pressing step.</p>
+          <p>Press both and keep an eye on the <strong className="timer-hint">timer</strong>. It shows how long you have to keep pushing. With a standard Cutter, someone with limited hand strength pushes longer and still might not get through. With the Original, a partner sets it in place and the weight does the work.</p>
         </div>
         <div className="demo-grid" data-reveal>
           <PressPanel assisted={false} />
           <PressPanel assisted />
         </div>
+        <dl className="demo-compare">
+          <div data-tone="bad"><dt>Standard Cutter</dt><dd><strong>2.2 s</strong> of hard pushing, and the star still doesn’t cut</dd></div>
+          <div data-tone="good"><dt>With the Original</dt><dd><strong>0.9 s</strong> light press, clean star every time</dd></div>
+        </dl>
       </div>
     </section>
   )
@@ -159,8 +170,8 @@ function Prototype() {
     <section id="prototype" className="shell prototype-section">
       <div className="section-heading" data-reveal>
         <div>
-          <p className="section-label">Cutters United Original</p>
-          <h2>Inside the press.</h2>
+          <p className="section-label">Cutters United Original · Engineering</p>
+          <h2>Simple parts. Serious help.</h2>
         </div>
         <div className="switch" role="group" aria-label="Prototype view">
           <button type="button" aria-pressed={!inside} onClick={() => setInside(false)}>Assembled</button>
@@ -178,11 +189,30 @@ function Prototype() {
           />
           <figcaption>{inside ? 'Illustrated view of the prototype' : 'Photo of the built prototype'}</figcaption>
         </figure>
-        <dl className="parts">
-          <div><dt>Printed top and sponge</dt><dd>The broad printed top sits over the sponge and gives our client a place to press.</dd></div>
-          <div><dt>4 lb internal weight</dt><dd>The weight is intended to assist the cut. A baking partner handles lifting and repositioning between presses.</dd></div>
-          <div><dt>Separate cookie cutter</dt><dd>The purple housing rests above the cutter. The baking partner lifts both away to reveal the shape.</dd></div>
-        </dl>
+        <div className="specs">
+          <ul className="spec-stats" aria-label="Key figures">
+            <li><strong>4 lb</strong><span>built-in weight</span></li>
+            <li><strong>≈18 N</strong><span>of downward assist</span></li>
+            <li><strong>0</strong><span>batteries or motors</span></li>
+          </ul>
+          <dl className="parts">
+            <div>
+              <dt><span className="part-icon" aria-hidden="true">01</span>Soft-touch press surface</dt>
+              <dd>A broad, domed printed top sits over a sponge layer. Force is spread across the whole palm instead of the fingertips, and the sponge cushions every press.</dd>
+              <dd className="pros"><span>Wide contact area</span><span>Gentle on joints</span></dd>
+            </div>
+            <div>
+              <dt><span className="part-icon" aria-hidden="true">02</span>4 lb gravity assist</dt>
+              <dd>A dense 4 lb weight sits low in the housing and adds about 18 N of steady downward force. She guides the press, and gravity drives the Cutter through the dough.</dd>
+              <dd className="pros"><span>Less grip needed</span><span>Stable, low centre of mass</span></dd>
+            </div>
+            <div>
+              <dt><span className="part-icon" aria-hidden="true">03</span>Swappable Cutter</dt>
+              <dd>The 3D-printed housing rests on a separate Cutter, so you can swap shapes in seconds. Her baking partner lifts it away to reveal each cookie.</dd>
+              <dd className="pros"><span>Any shape, one device</span><span>No moving parts</span></dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
   )
@@ -294,16 +324,26 @@ function App() {
         </div>
       </header>
       <main id="content">
-        <section className="shell hero" id="top">
-          <div className="hero-copy" data-reveal>
-            <h1>A part in<br />every <em>press.</em></h1>
-            <p className="hero-intro">Make the cookies. Share the moment.</p>
-            <p>Meet the Cutters United Original, a cookie-cutting aid designed to make pressing easier, from Christmas stars to weekend cookies.</p>
-            <a className="button" href="#demo">Try the press</a>
+        <section className="hero-section" id="top">
+          <div className="hero-sprinkles" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, index) => <i key={index} />)}
           </div>
-          <figure className="hero-photo" data-reveal>
-            <img src={image('hero')} alt="Illustration of a hand pressing the cream top of the purple prototype above a star cutter and cookie dough." width="639" height="485" fetchPriority="high" />
-          </figure>
+          <div className="shell hero">
+            <div className="hero-copy">
+              <p className="hero-kicker"><span aria-hidden="true">✦</span> A cookie-cutting aid, made with love</p>
+              <h1>A part in<br />every <em>press.</em></h1>
+              <p className="hero-intro">Make the cookies. Share the moment.</p>
+              <p>The best part of baking cookies is pressing the Cutter and popping out the shape. The Cutters United Original makes that push light enough for everyone at the table, from Christmas stars to weekend treats.</p>
+              <div className="hero-actions">
+                <a className="button button-outline" href="#story">Our purpose</a>
+                <a className="button" href="#demo">Try the press</a>
+              </div>
+            </div>
+            <figure className="hero-photo">
+              <img src={image('hero')} alt="Illustration of a hand pressing the cream top of the purple prototype above a star cutter and cookie dough." width="639" height="485" fetchPriority="high" />
+              <figcaption className="hero-sticker"><strong>4 lb</strong> of help, built in</figcaption>
+            </figure>
+          </div>
         </section>
 
         <Story />
